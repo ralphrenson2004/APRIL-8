@@ -1,3 +1,4 @@
 *.sh
 setup_log.txt
 scanner/venv/
+.env
