@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── Page ── */
+.uploadPage {
+  min-height: 100vh;
+  background: #060910;
+  padding: 32px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.uploadContainer {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Upload Card ── */
+.uploadCard {
+  background: #0f1117;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.uploadCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.uploadTitle { margin: 0 0 4px; color: #F0F4FF; font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+.uploadSub   { margin: 0; color: #606878; font-size: 13px; line-height: 1.5; }
+
+/* ── Tabs ── */
+.uploadTabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 11px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.uploadTab {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #606878;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.uploadTab:hover  { color: #a0aaba; background: rgba(255,255,255,0.03); }
+.uploadTab.active { background: rgba(0,255,224,0.08); color: #00ffe0; border: 1px solid rgba(0,255,224,0.18); }
+
+/* ── Drop Zone ── */
+.dropZone {
+  border: 2px dashed rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 32px 20px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.015);
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.dropZone:hover, .dropZone.active { border-color: rgba(0,255,224,0.35); background: rgba(0,255,224,0.03); }
+.dropZone.hasFile { border-style: solid; border-color: rgba(0,255,224,0.30); background: rgba(0,255,224,0.03); }
+
+.dzInner  { text-align: center; }
+.dzText   { font-weight: 700; color: #e2e8f0; font-size: 15px; }
+.dzHint   { margin-top: 5px; font-size: 12.5px; color: #606878; }
+
+.fileInfo    { display: flex; align-items: center; gap: 14px; text-align: left; }
+.fileDetails { flex: 1; }
+.fileName    { font-weight: 700; color: #F0F4FF; font-size: 14px; word-break: break-all; line-height: 1.4; }
+.fileSize    { font-size: 12px; color: #606878; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
+/* ── Progress Bar ── */
+.progressBar  { height: 6px; background: #141b24; border-radius: 999px; overflow: hidden; }
+.progressFill { height: 100%; background: linear-gradient(90deg, #007aff, #00ffe0); transition: width 0.15s linear; border-radius: 999px; }
+
+/* ── Messages ── */
+.msg { margin-top: 14px; padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 500; line-height: 1.5; }
+.msg.error   { background: rgba(255,68,68,0.08);   color: #ff6b6b; border: 1px solid rgba(255,68,68,0.22); }
+.msg.success { background: rgba(16,185,129,0.08);  color: #10b981; border: 1px solid rgba(16,185,129,0.22); }
+
+/* ── Upload Button ── */
+.uploadBtn {
+  margin-top: 18px;
+  width: 100%;
+  border: none;
+  background: linear-gradient(135deg, #00ffe0, #007aff);
+  color: #ffffff;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: opacity 0.15s, transform 0.1s;
+  box-shadow: 0 4px 14px rgba(0,255,224,0.18);
+  letter-spacing: 0.1px;
+}
+.uploadBtn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.uploadBtn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+
+/* ── Scanning Panel ── */
+.scanningPanel { display: flex; flex-direction: column; gap: 20px; animation: fadeInUp 0.3s ease; }
+
+.scanningFileBadge {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(0,255,224,0.03);
+  border: 1px solid rgba(0,255,224,0.15);
+  border-radius: 12px; padding: 12px 16px;
+}
+.scanningFileName { font-weight: 700; color: #F0F4FF; font-size: 14px; word-break: break-all; }
+.scanningFileSize { font-size: 11.5px; color: #606878; font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+.phaseBlock {
+  background: #0f1117; border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.phaseHeader { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #00ffe0; }
+.phasePct    { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00ffe0; font-weight: 700; }
+.analysisNote { font-size: 12.5px; color: #606878; text-align: center; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.05); line-height: 1.55; }
+
+/* ── Cancel Button ── */
+.cancelBtn {
+  width: 100%;
+  border: 1.5px solid rgba(0,255,224,0.18);
+  background: rgba(0,255,224,0.04);
+  color: #00ffe0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background 0.15s, transform 0.1s;
+}
+.cancelBtn:hover { background: rgba(0,255,224,0.08); transform: translateY(-1px); }
+
+/* ── GitHub Input ── */
+.githubInputWrap {
+  display: flex; align-items: center; gap: 10px;
+  background: #0f1117;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 4px 14px;
+  transition: border-color 0.2s;
+}
+.githubInputWrap:focus-within { border-color: rgba(0,255,224,0.35); }
+.githubInput {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: #F0F4FF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; padding: 12px 0;
+}
+.githubInput::placeholder { color: #606878; font-size: 12.5px; }
+.githubInput:disabled { opacity: 0.4; }
+
+.githubHint { margin-top: 12px; padding: 12px 14px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; font-size: 12.5px; color: #606878; line-height: 1.65; }
+.githubHint strong { color: #a0aaba; font-weight: 600; }
+.githubHint code  { background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 5px; font-size: 11.5px; color: #7dd3fc; font-family: 'JetBrains Mono', monospace; word-break: break-all; border: 1px solid rgba(255,255,255,0.08); }
+
+.githubLoading {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  background: rgba(0,255,224,0.03);
+  border: 1px solid rgba(0,255,224,0.15);
+  border-radius: 12px; margin-top: 14px;
+  color: #00ffe0; font-size: 13px; font-weight: 500;
+  animation: fadeInUp 0.3s ease;
+}
+.githubLoadingSpinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(0,255,224,0.12);
+  border-top-color: #00ffe0;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Scan Card ── */
+.scanCard {
+  border-color: rgba(0,255,224,0.18) !important;
+  animation: fadeInUp 0.4s ease;
+}
+
+.scanHeader { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.scanTitle  { margin: 0 0 4px; color: #F0F4FF; font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+.scanSub    { margin: 0; color: #a0aaba; font-size: 12.5px; font-weight: 500; }
+
+.scanFileBadge {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(0,255,224,0.03);
+  border: 1px solid rgba(0,255,224,0.15);
+  border-radius: 12px; padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.scanFileInfo { flex: 1; }
+.scanFileName { font-weight: 700; color: #F0F4FF; font-size: 14px; word-break: break-all; }
+.scanFileId   { font-size: 11px; color: #606878; font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+.scanLiveWrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.scanLiveDot  { width: 7px; height: 7px; background: #34d399; border-radius: 50%; animation: pulse 1.5s infinite; }
+.scanLiveText { font-size: 10px; font-weight: 700; color: #34d399; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; }
+
+.scanPhaseMain {
+  display: flex; align-items: center; gap: 12px;
+  background: #0f1117;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 15px 18px;
+  margin-bottom: 14px;
+}
+.scanPhaseLabel { flex: 1; font-weight: 700; color: #F0F4FF; font-size: 14.5px; }
+.scanPhasePct   { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: #00ffe0; }
+
+.scanProgressTrack {
+  height: 7px; background: #141b24; border-radius: 999px;
+  overflow: hidden; margin-bottom: 20px; position: relative;
+}
+.scanProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #007aff, #00ffe0);
+  border-radius: 999px;
+  transition: width 1s ease;
+  position: relative;
+}
+.scanProgressFill::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+  width: 40px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.20));
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Phase steps ── */
+.scanSteps { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+
+.scanStep {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 10px;
+  border: 1px solid transparent; transition: all 0.3s ease;
+}
+.scanStep.done    { background: rgba(52,211,153,0.04); border-color: rgba(52,211,153,0.12); }
+.scanStep.active  { background: rgba(0,255,224,0.04);  border-color: rgba(0,255,224,0.18); }
+.scanStep.pending { background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); }
+
+.scanStepDot {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.scanStep.done    .scanStepDot { background: rgba(52,211,153,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.30); }
+.scanStep.active  .scanStepDot { background: rgba(0,255,224,0.10);  color: #00ffe0; border: 1px solid rgba(0,255,224,0.28); }
+.scanStep.pending .scanStepDot { background: rgba(255,255,255,0.03); color: #606878; border: 1px solid rgba(255,255,255,0.07); }
+
+.scanStepSpinner { display: block; width: 12px; height: 12px; border: 2px solid rgba(0,255,224,0.18); border-top-color: #00ffe0; border-radius: 50%; animation: spin 0.7s linear infinite; }
+.scanStepNum     { font-size: 10px; color: #606878; }
+
+.scanStepContent { display: flex; align-items: center; gap: 8px; flex: 1; }
+.scanStepLabel   { font-size: 13px; font-weight: 500; }
+.scanStep.done    .scanStepLabel { color: #34d399; }
+.scanStep.active  .scanStepLabel { color: #F0F4FF; font-weight: 600; }
+.scanStep.pending .scanStepLabel { color: #606878; }
+
+.scanStepDone    { font-size: 11px; font-weight: 700; color: #34d399; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+.scanStepRunning { font-size: 11px; font-weight: 700; color: #00ffe0; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+
+.scanNote { text-align: center; font-size: 12.5px; color: #606878; padding: 12px 16px; background: rgba(255,255,255,0.015); border-radius: 9px; margin-bottom: 16px; line-height: 1.6; }
+.scanNote strong { color: #a0aaba; }
+
+.repoScanBanner {
+  padding: 10px 14px;
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 9px;
+  font-size: 13px;
+  color: #93c5fd;
+  margin-bottom: 18px;
+  line-height: 1.55;
+}
+.repoScanBanner strong { color: #bfdbfe; }
+
+/* ── GitHub mode badges ── */
+.githubModeBadge {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; margin-top: 10px; line-height: 1.5;
+}
+
+.githubModeBadge.repoChecking {
+  background: rgba(96,104,120,0.08);
+  border: 1px solid rgba(96,104,120,0.22);
+  color: #a0aaba;
+  align-items: center;
+}
+
+.repoCheckSpinner { display: inline-block; width: 13px; height: 13px; border: 2px solid rgba(160,170,186,0.22); border-top-color: #a0aaba; border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+
+.githubModeBadge.repoValid   { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.24); color: #86efac; }
+.githubModeBadge.repoInvalid { background: rgba(255,68,68,0.06); border: 1px solid rgba(255,68,68,0.24); color: #ff6b6b; line-height: 1.5; }
+.githubModeBadge.fileMode    { background: rgba(99,179,237,0.06); border: 1px solid rgba(99,179,237,0.20); color: #7dd3fc; }
+
+/* ── Hint list ── */
+.githubHintList { list-style: none; padding: 0; margin: 8px 0 10px 0; display: flex; flex-direction: column; gap: 6px; }
+.githubHintList li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.githubHintList code { font-size: 11.5px; background: rgba(255,255,255,0.05); padding: 1px 6px; border-radius: 4px; color: #7dd3fc; word-break: break-all; border: 1px solid rgba(255,255,255,0.07); }
+.hintDesc { color: #606878; font-size: 11.5px; }
+
+.hintTag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
+.hintTag.repoTag    { background: rgba(37,99,235,0.12); color: #93c5fd; border: 1px solid rgba(37,99,235,0.22); }
+.hintTag.fileTag    { background: rgba(22,163,74,0.10);  color: #86efac; border: 1px solid rgba(22,163,74,0.18); }
+.hintTag.releaseTag { background: rgba(161,98,7,0.12);   color: #fde68a; border: 1px solid rgba(161,98,7,0.22); }
+
+/* ── Animations ── */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes pulse    { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+@keyframes shimmer  { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .uploadPage { padding: 20px 14px; }
+  .uploadTabs { flex-direction: column; }
+}

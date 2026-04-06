@@ -1,0 +1,33 @@
+/* Register.css — Cyber Red Dark Theme */
+@import './Login.css';
+
+/* Additional styles specific to Register */
+.password-strength {
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.password-weak   { color: #E63946; }
+.password-medium { color: #f59e0b; }
+.password-strong { color: #10b981; }
+
+.terms-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.terms-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #E63946;
+}
+
+.terms-checkbox label {
+  font-size: 14px;
+  color: #8D99AE;
+  cursor: pointer;
+}

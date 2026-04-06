@@ -1,0 +1,525 @@
+@import url('https://fonts.google.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg-primary:     #080c12;
+  --bg-secondary:   #0d1420;
+  --bg-card:        #111827;
+  --bg-card-hover:  #162032;
+  --border:         #1e2d42;
+  --border-accent:  #2a3f5c;
+  --accent-blue:    #0ea5e9;
+  --accent-green:   #22c55e;
+  --accent-red:     #ef4444;
+  --accent-orange:  #f97316;
+  --text-primary:   #e2eaf6;
+  --text-secondary: #7a90aa;
+  --text-muted:     #3d5068;
+  --glow-blue:      0 0 24px rgba(14,165,233,0.3);
+}
+
+/* ─── Page Shell ─────────────────────────────────────────────── */
+.upload-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14,165,233,0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #080c12 0%, #090e17 100%);
+  padding: 56px 60px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.upload-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14,165,233,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Topbar ─────────────────────────────────────────────────── */
+.upload-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.4s ease both;
+}
+
+.upload-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: var(--glow-blue);
+  flex-shrink: 0;
+}
+
+.upload-title h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 5px;
+}
+
+.upload-title p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Upload Card ────────────────────────────────────────────── */
+.upload-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  animation: fadeUp 0.4s ease 0.08s both;
+}
+
+.upload-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.upload-card-head h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.upload-card-head p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.upload-format-tags {
+  display: flex;
+  gap: 10px;
+}
+
+.format-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-accent);
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────── */
+.upload-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.upload-tab {
+  flex: 1;
+  padding: 18px 26px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 3px solid transparent;
+  letter-spacing: 0.2px;
+}
+
+.upload-tab:hover {
+  color: var(--text-secondary);
+  background: rgba(14, 165, 233, 0.04);
+}
+
+.upload-tab.active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+  background: rgba(14, 165, 233, 0.06);
+}
+
+/* ─── Drop Zone ──────────────────────────────────────────────── */
+.upload-card-body {
+  padding: 44px 38px;
+}
+
+.upload-dropzone {
+  border: 2px dashed var(--border-accent);
+  border-radius: 16px;
+  padding: 80px 40px;
+  background: rgba(14,165,233,0.025);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.drag-over {
+  border-color: var(--accent-blue);
+  background: rgba(14,165,233,0.06);
+}
+
+.upload-dropzone.has-file {
+  border-color: var(--accent-green);
+  background: rgba(34,197,94,0.04);
+  border-style: solid;
+}
+
+.dropzone-icon {
+  font-size: 64px;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.dropzone-primary {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.dropzone-secondary {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ─── File Info Bar ──────────────────────────────────────────── */
+.file-info-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-top: 24px;
+  animation: fadeUp 0.3s ease both;
+}
+
+.file-info-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 11px;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.file-info-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 480px;
+}
+
+.file-info-size {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.file-info-clear {
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.file-info-clear:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  background: rgba(239,68,68,0.1);
+}
+
+/* ─── GitHub Input ───────────────────────────────────────────── */
+.github-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-accent);
+  border-radius: 11px;
+  padding: 6px 20px;
+  transition: border-color 0.2s;
+}
+
+.github-input-wrap:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.08);
+}
+
+.github-input-icon {
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.github-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  padding: 16px 0;
+  letter-spacing: 0.03em;
+}
+
+.github-input::placeholder {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.github-input:disabled {
+  opacity: 0.5;
+}
+
+/* ─── GitHub Hint ────────────────────────────────────────────── */
+.github-hint {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: rgba(14, 165, 233, 0.04);
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  border-radius: 11px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.github-hint strong {
+  color: var(--text-primary);
+}
+
+.github-hint code {
+  background: rgba(14, 165, 233, 0.08);
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--accent-blue);
+  font-family: 'Share Tech Mono', monospace;
+  word-break: break-all;
+}
+
+/* ─── GitHub Loading ─────────────────────────────────────────── */
+.github-loading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  border-radius: 11px;
+  margin-top: 18px;
+  color: var(--accent-blue);
+  font-size: 16px;
+  font-weight: 500;
+  animation: fadeUp 0.3s ease;
+}
+
+.github-loading-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(14, 165, 233, 0.2);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ─── Error ──────────────────────────────────────────────────── */
+.upload-error {
+  margin-top: 16px;
+  padding: 15px 20px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 500;
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ─── Actions ────────────────────────────────────────────────── */
+.upload-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  justify-content: flex-end;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-accent);
+  color: var(--text-secondary);
+  padding: 13px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(14,165,233,0.06);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border: none;
+  color: #fff;
+  padding: 13px 36px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 24px rgba(14,165,233,0.45);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── Info Strip ─────────────────────────────────────────────── */
+.upload-info-strip {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  animation: fadeUp 0.4s ease 0.14s both;
+}
+
+.info-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  flex: 1;
+}
+
+.info-chip-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.info-chip-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.info-chip-text span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .upload-page { padding: 30px 22px; }
+  .upload-topbar { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .upload-info-strip { flex-direction: column; }
+  .upload-tabs { flex-direction: column; }
+}

@@ -1,0 +1,2 @@
+Telegram_12.4.3_APKPure.apk filter=lfs diff=lfs merge=lfs -text
+*.apk filter=lfs diff=lfs merge=lfs -text
