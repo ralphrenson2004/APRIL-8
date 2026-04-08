@@ -688,3 +688,167 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:5000
  * Running on http://192.168.0.138:5000
 Press CTRL+C to quit
+[Mon Apr  6 11:38:39 AM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Mon Apr  6 11:39:20 AM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Mon Apr  6 01:57:43 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Mon Apr  6 01:59:32 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Mon Apr  6 02:10:22 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+127.0.0.1 - - [06/Apr/2026 15:41:48] "GET /api/scan/history HTTP/1.1" 401 -
+127.0.0.1 - - [06/Apr/2026 15:41:48] "POST /api/auth/login HTTP/1.1" 401 -
+[2026-04-06 15:42:22,511] ERROR in app: Exception on /api/auth/register [POST]
+Traceback (most recent call last):
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/app.py", line 207, in auth_register
+    token = _create_token(user_id)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/app.py", line 173, in _create_token
+    cur.execute(
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.ProgrammingError: (1146, "Table 'vuln_scanner.user_tokens' doesn't exist")
+127.0.0.1 - - [06/Apr/2026 15:42:22] "POST /api/auth/register HTTP/1.1" 500 -
+[2026-04-06 15:42:22,724] ERROR in app: Exception on /api/auth/login [POST]
+Traceback (most recent call last):
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/app.py", line 226, in auth_login
+    token = _create_token(user['id'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/app.py", line 173, in _create_token
+    cur.execute(
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/ralph/Desktop/VAPTtesting/mobile-vuln-scanner/scanner/venv/lib/python3.12/site-packages/MySQLdb/connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.ProgrammingError: (1146, "Table 'vuln_scanner.user_tokens' doesn't exist")
+127.0.0.1 - - [06/Apr/2026 15:42:22] "POST /api/auth/login HTTP/1.1" 500 -
+127.0.0.1 - - [06/Apr/2026 15:47:05] "GET /ping HTTP/1.1" 404 -
+127.0.0.1 - - [06/Apr/2026 15:47:05] "GET /ping HTTP/1.1" 404 -
+127.0.0.1 - - [06/Apr/2026 16:06:48] "GET /ping HTTP/1.1" 404 -
+127.0.0.1 - - [06/Apr/2026 16:06:48] "GET /ping HTTP/1.1" 404 -
+[Mon Apr  6 05:22:18 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 02:46:30 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 03:08:57 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 03:13:22 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 03:17:34 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 03:19:47 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit
+[Tue Apr  7 03:23:42 PM PST 2026] Starting Flask scanner...
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.138:5000
+Press CTRL+C to quit

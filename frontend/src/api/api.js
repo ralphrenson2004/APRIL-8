@@ -1,18 +1,29 @@
 import axios from "axios";
 
 const api = axios.create({
-baseURL: "http://127.0.0.1:8000/api",
-
-
+baseURL: "http://localhost:8000/api",
   headers: { "Content-Type": "application/json" },
 });
 
-// Use mobile_token (set by MobileBridge) — not the VAPT token
+// ── Request interceptor: attach token ────────────────────────
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("mobile_token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
+
+// ── Response interceptor: handle expired/invalid token ───────
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("mobile_token");
+      localStorage.removeItem("mobile_user");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
 
 // ── Auth ──────────────────────────────────────────────────────
 export const loginUser      = (data) => api.post("/auth/login", data);
@@ -23,13 +34,12 @@ export const changePassword = (data) => api.post("/auth/change-password", data);
 export const forgotPassword = (data) => api.post("/auth/forgot-password", data);
 
 // ── User Scans ────────────────────────────────────────────────
-export const getScanHistory  = ()  => api.get("/scan/history");
-
-export const getScanDetail   = (id)            => api.get(`/scan/${id}`);
-export const deleteScan      = (id)            => api.delete(`/scan/${id}`);
-export const validateRepo    = (data)          => api.post("/scan/validate-repo", data);
-export const updateScanRepo  = (id, data)      => api.put(`/scan/${id}/repo`, data);
-export const uploadScan = (formData, onProgress, signal) =>
+export const getScanHistory  = ()                          => api.get("/scan/history");
+export const getScanDetail   = (id)                        => api.get(`/scan/${id}`);
+export const deleteScan      = (id)                        => api.delete(`/scan/${id}`);
+export const validateRepo    = (data)                      => api.post("/scan/validate-repo", data);
+export const updateScanRepo  = (id, data)                  => api.put(`/scan/${id}/repo`, data);
+export const uploadScan      = (formData, onProgress, signal) =>
   api.post("/scan/upload", formData, {
     headers: { "Content-Type": "multipart/form-data" },
     onUploadProgress: onProgress,

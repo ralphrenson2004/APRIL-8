@@ -275,3 +275,296 @@
   2026-04-06 00:53:44 App\Jobs\ProcessScan ........................... RUNNING
   2026-04-06 00:54:53 App\Jobs\ProcessScan ........................ 1m 9s DONE
 [Mon Apr  6 08:54:54 AM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 11:38:40 AM PST 2026] Starting queue worker...
+[Mon Apr  6 11:38:57 AM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 11:39:21 AM PST 2026] Starting queue worker...
+[Mon Apr  6 11:39:49 AM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 01:57:44 PM PST 2026] Starting queue worker...
+[Mon Apr  6 01:58:44 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 01:59:33 PM PST 2026] Starting queue worker...
+[Mon Apr  6 02:10:20 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 02:10:23 PM PST 2026] Starting queue worker...
+  2026-04-06 06:10:41 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:11:30 App\Jobs\ProcessScan .......................... 48s DONE
+[Mon Apr  6 02:11:30 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:14:48 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:15:37 App\Jobs\ProcessScan .......................... 48s DONE
+[Mon Apr  6 02:15:37 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:22:37 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:23:25 App\Jobs\ProcessScan .......................... 47s DONE
+[Mon Apr  6 02:23:25 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:28:34 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:29:22 App\Jobs\ProcessScan .......................... 47s DONE
+[Mon Apr  6 02:29:23 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:31:29 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:32:35 App\Jobs\ProcessScan ........................ 1m 5s DONE
+[Mon Apr  6 02:32:35 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:34:59 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:35:46 App\Jobs\ProcessScan .......................... 46s DONE
+[Mon Apr  6 02:35:46 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:37:20 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:38:30 App\Jobs\ProcessScan ........................ 1m 9s DONE
+[Mon Apr  6 02:38:30 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:39:39 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:40:25 App\Jobs\ProcessScan .......................... 46s DONE
+[Mon Apr  6 02:40:25 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:42:54 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:43:41 App\Jobs\ProcessScan .......................... 47s DONE
+[Mon Apr  6 02:43:41 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:45:29 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:46:34 App\Jobs\ProcessScan ........................ 1m 4s DONE
+[Mon Apr  6 02:46:34 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:51:35 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:52:37 App\Jobs\ProcessScan ........................ 1m 2s DONE
+[Mon Apr  6 02:52:37 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:53:09 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:54:02 App\Jobs\ProcessScan .......................... 53s DONE
+[Mon Apr  6 02:54:03 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-06 06:56:20 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-06 06:57:10 App\Jobs\ProcessScan .......................... 50s DONE
+[Mon Apr  6 02:57:11 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 03:39:22 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 05:22:19 PM PST 2026] Starting queue worker...
+[Mon Apr  6 05:24:53 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+
+   Illuminate\Database\QueryException 
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+
+      [2m+42 vendor frames [22m
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+  43  artisan:16
+
+      Illuminate\Foundation\Application::handleCommand()
+
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Mon Apr  6 05:38:23 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 05:38:23 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Mon Apr  6 05:38:23 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Mon Apr  6 05:38:24 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Mon Apr  6 05:38:24 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 02:46:31 PM PST 2026] Starting queue worker...
+[Tue Apr  7 02:47:21 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 03:08:57 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:13:19 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 03:13:23 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:16:59 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 03:17:35 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:19:42 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 03:19:48 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:23:28 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:23:33 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 03:23:36 PM PST 2026] Starting queue worker...
+[Tue Apr  7 03:23:43 PM PST 2026] Starting queue worker...
+  2026-04-07 07:24:06 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-07 07:25:24 App\Jobs\ProcessScan ....................... 1m 17s DONE
+[Tue Apr  7 03:25:24 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-07 07:26:33 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-07 07:27:44 App\Jobs\ProcessScan ....................... 1m 10s DONE
+[Tue Apr  7 03:27:44 PM PST 2026] Queue worker stopped. Restarting in 3s...
+  2026-04-07 07:41:40 App\Jobs\ProcessScan ........................... RUNNING
+  2026-04-07 07:42:53 App\Jobs\ProcessScan ....................... 1m 13s DONE
+[Tue Apr  7 03:42:54 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Tue Apr  7 04:57:01 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 04:57:01 PM PST 2026] Queue worker stopped. Restarting in 3s...
+[Tue Apr  7 04:57:01 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Tue Apr  7 04:57:01 PM PST 2026] Queue worker stopped. Restarting in 3s...
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: vuln_scanner, SQL: select * from `cache` where `key` in (laravel-cache-illuminate:queue:restart))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+      [2m+42 vendor frames [22m
+
+  43  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
+[Tue Apr  7 04:57:02 PM PST 2026] Queue worker stopped. Restarting in 3s...

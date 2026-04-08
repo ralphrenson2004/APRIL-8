@@ -953,6 +953,13 @@ function VulnCard({ v, i, repoUrl, branch }) {
   const [isExpanded, setIsExpanded]         = useState(false);
   const [showFixModal, setShowFixModal]     = useState(false);
   const [showApkModal, setShowApkModal]     = useState(false);
+  // ← DAGDAG ITO:
+  console.log(v.title, {
+    finding_source: v.finding_source,
+    file_path: v.file_path || v.file,
+    github_url: v.github_url,
+    isApkFinding: v.finding_source === "apk" || isJadxPath(v.file_path || v.file),  });
+
 
   const rawGhUrl = (v.github_url && v.github_url !== "null" && v.github_url !== "undefined")
     ? v.github_url : null;
@@ -977,15 +984,16 @@ function VulnCard({ v, i, repoUrl, branch }) {
   return rows.find(r => r.is_vulnerable)?.line ?? null;
 })();
 
-const ghUrl = isApkFinding
-  ? null
-  : (() => {
-      if (rawGhUrl && !isThirdPartyPath(rawGhUrl)) {
-        // Backend gave us a URL but no line anchor — append it
-        return resolvedLine ? `${rawGhUrl}#L${resolvedLine}` : rawGhUrl;
-      }
-      return buildGithubUrl(repoUrl, branch, filePath, resolvedLine);
-    })();
+const ghUrl = (() => {
+  // Always use backend-provided github_url if available (even for APK findings)
+  if (rawGhUrl && !isThirdPartyPath(rawGhUrl)) {
+    return resolvedLine ? `${rawGhUrl}#L${resolvedLine}` : rawGhUrl;
+  }
+  // For APK/JADX findings with no backend URL — no GitHub link
+  if (isApkFinding) return null;
+  // For repo findings — build URL from file path
+  return buildGithubUrl(repoUrl, branch, filePath, resolvedLine);
+})();
 
   const displayPath = filePath
     .replace(/^repo\//, "")
@@ -1047,12 +1055,12 @@ const ghUrl = isApkFinding
               🔧 How to Fix
             </button>
 
-            {/* GitHub button OR clickable APK badge */}
-            {ghUrl ? (
-              <GitHubBtn url={ghUrl} />
-            ) : (
-              <ApkOnlyBadge onClick={() => setShowApkModal(true)} />
-            )}
+           {/* GitHub button + APK badge — can show BOTH if APK finding has a github_url */}
+{ghUrl && <GitHubBtn url={ghUrl} />}
+{isApkFinding && (
+  <ApkOnlyBadge onClick={() => setShowApkModal(true)} />
+)}
+
 
             <span style={{ color:"#475569", fontSize:11, userSelect:"none" }}>{isExpanded ? "▲" : "▼"}</span>
           </div>

@@ -734,21 +734,12 @@ unset($vuln);
             }
 
             if (str_starts_with($normalized, 'jadx/sources/')) {
-                if ($packagePath !== null) {
-                    if (str_contains($normalized, $packagePath)) {
-                        $own[] = $block;
-                    }
-                } else {
-                    $pathAfterSources = substr($normalized, strlen('jadx/sources/'));
-                    $topSegment = strtok($pathAfterSources, '/');
-                    $knownLibRoots = ['androidx','android','kotlin','kotlinx','javax','java','io','org'];
-                    $isLikelyLib = in_array($topSegment, $knownLibRoots, true);
-                    if (!$isLikelyLib) {
-                        Log::warning("ProcessScan: package unknown, including JADX file via fallback", [
-                            'scan_id' => $this->scanId, 'source' => $source,
-                        ]);
-                        $own[] = $block;
-                    }
+                $pathAfterSources = substr($normalized, strlen('jadx/sources/'));
+                $topSegment = strtok($pathAfterSources, '/');
+                $knownLibRoots = ['androidx','android','kotlin','kotlinx','javax','java','io','org'];
+                $isLikelyLib = in_array($topSegment, $knownLibRoots, true);
+                if (!$isLikelyLib) {
+                    $own[] = $block;
                 }
                 continue;
             }
